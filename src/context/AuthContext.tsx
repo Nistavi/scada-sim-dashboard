@@ -10,9 +10,6 @@ interface AuthContextType {
   mockUsers: User[];
 }
 
-// SHA-256 hash of the default mock password
-const MOCK_PASSWORD_HASH = '9594509de51c24a5853f4a2e30e64cae0431dad7c92f823bf2582775f8c69afe';
-
 const hashPassword = async (text: string): Promise<string> => {
   const msgUint8 = new TextEncoder().encode(text);
   const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
@@ -20,12 +17,12 @@ const hashPassword = async (text: string): Promise<string> => {
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 };
 
-// Predefined mock users with hashed passwords
+// Predefined mock users with individual password hashes
 export const MOCK_USERS: (User & { passwordHash: string })[] = [
   {
     id: 'usr-1',
     username: 'admin',
-    passwordHash: MOCK_PASSWORD_HASH,
+    passwordHash: '5fc91534e2a9db540dc480b5384d318abceb697b5eda451237fbe0ef4bc38a22',
     name: 'Yunis Ramirez',
     role: 'admin',
     roleLabel: 'Administrador del Sistema',
@@ -34,7 +31,7 @@ export const MOCK_USERS: (User & { passwordHash: string })[] = [
   {
     id: 'usr-2',
     username: 'operador1',
-    passwordHash: MOCK_PASSWORD_HASH,
+    passwordHash: 'e461636e1b8f193302114d27db128bc5c4c8f78680b913d1440130d715e8724b',
     name: 'Luis Tapia',
     role: 'operador1',
     roleLabel: 'Operador Turno Mañana',
@@ -43,7 +40,7 @@ export const MOCK_USERS: (User & { passwordHash: string })[] = [
   {
     id: 'usr-3',
     username: 'operador2',
-    passwordHash: MOCK_PASSWORD_HASH,
+    passwordHash: '629b3bc7e8091cc048719f8d4b2ec39ebd6d70c23e53aa344627c9519938e4e8',
     name: 'Matías Aguilera',
     role: 'operador2',
     roleLabel: 'Operador Turno Tarde',
@@ -52,7 +49,7 @@ export const MOCK_USERS: (User & { passwordHash: string })[] = [
   {
     id: 'usr-4',
     username: 'supervisor',
-    passwordHash: MOCK_PASSWORD_HASH,
+    passwordHash: '23fe3fb57fe57c347e5f1a489b0d3f453c609aea717fae266486b595d7d93e67',
     name: 'Sebastian Torres',
     role: 'supervisor',
     roleLabel: 'Supervisor de Planta',
