@@ -129,7 +129,6 @@ export const EventLog: React.FC = () => {
                   <span className="text-slate-500 text-[11px] shrink-0 font-bold">
                     [{log.timestamp}]
                   </span>
-
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[11px] font-bold">
                       {log.username}
@@ -138,12 +137,10 @@ export const EventLog: React.FC = () => {
                       ({log.userRole})
                     </span>
                   </div>
-
                   <span className="text-slate-300 text-xs leading-relaxed">
                     {log.action}
                   </span>
                 </div>
-
                 <div className="shrink-0 self-end sm:self-auto">
                   {getTypeBadge(log.type)}
                 </div>
@@ -152,12 +149,10 @@ export const EventLog: React.FC = () => {
           )}
         </div>
       </div>
-
       <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 px-1 pt-1">
         <span>Mostrando {filteredLogs.length} de {logs.length} entradas</span>
         <span>Persistencia habilitada (localStorage)</span>
       </div>
-
     </div>
   );
 };
